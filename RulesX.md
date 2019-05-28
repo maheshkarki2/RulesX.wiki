@@ -2,4 +2,4 @@
 
 
 Use:
-## **Rule<T>**:###  Rule<T> is a generic class that takes a generic type parameter. 
+Rule<T>: A generic class that supports any generic type parameter to define a rule and expressions within it.
