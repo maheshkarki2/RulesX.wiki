@@ -1,0 +1,90 @@
+=== RulesX is a simple rule evaluation C# library built using reflection, expressions and some linq. It evaluates the rule by comparing a given value with the matching property name in the type.**
+ 
+== Use
+==== Rule<T>: A generic class that supports any generic type parameter to define a rule and expressions within it. 
+
+===1. Applying rule on Single Object: 
+==== Rule type needs 3 parameters during initialization. 
+* OperationCode: A predefined set of enums that defines the operation to be executed ex. EqualsTo, LessThan
+* Value: The value to be compared with, should be a string type.
+* Property: The name of the property for the type for which the rule is being defined, should be a string.
+  
+ public class Customer
+ {
+        public int CustomerId { get; set; }
+        public DateTime? BirthDate { get; set; }
+        public Account Account { get; set; }
+ }
+ public class Account
+ {
+        public int AccountId { get; set; }
+ }
+
+==== Rule can be applied as follows on a single object.
+
+
+ var customer1 = new Customer
+            {
+                CustomerId = 1,
+                BirthDate = new DateTime(1989,10,9)
+            };
+ 
+ var rule1 = new Rule<Customer>(OperationCode.Equals, "1", "CustomerId");
+
+ var isRuleSatisfied = rule1.Evaluate(customer1);
+
+==== IsRuleSatisfied variable will be assigned a boolean true value in above case.
+
+
+
+
+===2. Applying rule on Collection of object: 
+==== Applying rule on a collection will not return a boolean value, and will return list of objects which satisfies the given rule in the collection.
+
+
+            var customer2 = new Customer
+            {
+                CustomerId = 2,
+                BirthDate = new DateTime(1989, 10, 9)
+            };
+
+            var customer3 = new Customer
+            {
+                CustomerId = 3,
+                BirthDate = new DateTime(1989, 10, 9)
+            };
+
+            var listOfCustomers = new List<Customer> { customer1, customer2, customer3 };
+
+           var rule2 = new Rule<Customer>(OperationCode.Equals, "2", "CustomerId");
+
+           var enumerableResult = rule2.Evaluate(listOfCustomers);
+
+==== enumrableResult variable will contain a list with customer object having customerId as 2.
+
+=== 3. Applying Rule on Complex Object with Nested Types:
+==== Rule can be applied on complex object with nested types. In order to define rules on the property of nested type. The property should be concatenated with '.' along the hierarchy.
+Example:
+
+           var customer1 = new Customer
+            {
+                CustomerId = 1,
+                BirthDate = new DateTime(1989, 10, 9),
+                Account = new Account { AccountId = 1 }
+            };
+
+            var rule1 = new Rule<Customer>(OperationCode.Equals, "1", "Account.AccountId");
+
+
+
+=== 3. Chaining Rules: 
+==== Rule type supports chaining of 2 or more Rules within itself to provide an aggregate Rule which satisfies all the given rules. Rules can be chained with two types of Aggregate functions 'And'  and 'Or'
+
+
+            var rule2 = new Rule<Customer>(OperationCode.Equals, "2", "CustomerId");
+            var rule3 = new Rule<Customer>(OperationCode.Equals, "10/09/1989", "BirthDate");
+             var rule4 = new Rule<Customer>(OperationCode.Equals, "1", "Account.AccountId");
+
+            var resultOfOr = rule1.Or(rule2).Evaluate(listOfCustomers);
+
+            var resultOfAndOrBoth = rule1.And(rule3).Or(rule4).Evaluate(listOfCustomers);
