@@ -1,4 +1,4 @@
-=== RulesX is a simple rule evaluation C# library built using reflection, expressions and some linq. It evaluates the rule by comparing a given value with the matching property name in the type.**
+=== RulesX is a simple rule evaluation C# library built using reflection, expressions and some linq. It evaluates the rule by comparing a given value with the matching property name in the type. It can be downloaded from here via nuget https://www.nuget.org/packages/RulesX.Metadata/**
  
 == Use
 ==== Rule<T>: A generic class that supports any generic type parameter to define a rule and expressions within it. 
